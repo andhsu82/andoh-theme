@@ -52,12 +52,36 @@
         "padding_bottom": 52
       }
     },
+    "drawing_feature": {
+      "type": "andoh-drawing",
+      "settings": {
+        "drawing": "3",
+        "colour": "maroon",
+        "mode": "float",
+        "edge": "left",
+        "off": 8,
+        "x": 10,
+        "y": 192,
+        "width": 256,
+        "rotate": 15,
+        "flip": false,
+        "opacity": 100,
+        "layer": "front",
+        "pad": 40,
+        "width_mobile": 240,
+        "x_mobile": 20,
+        "hide_mobile": false,
+        "hide_desktop": false,
+        "link": "",
+        "alt": "Plum blossom branch sketch"
+      }
+    },
     "new": {
       "type": "andoh-feature",
       "settings": {
         "eyebrow": "New",
         "product": "",
-        "image": "shopify://shop_images/P1011485.jpg",
+        "image": "shopify://shop_images/IMG_1803_2.jpg",
         "ratio": "wide",
         "heading": "",
         "text": "",
@@ -66,6 +90,30 @@
         "color_scheme": "scheme-1",
         "padding_top": 36,
         "padding_bottom": 36
+      }
+    },
+    "drawing_feature_2": {
+      "type": "andoh-drawing",
+      "settings": {
+        "drawing": "1",
+        "colour": "maroon",
+        "mode": "float",
+        "edge": "none",
+        "off": 20,
+        "x": 89,
+        "y": -84,
+        "width": 80,
+        "rotate": 25,
+        "flip": false,
+        "opacity": 100,
+        "layer": "front",
+        "pad": 40,
+        "width_mobile": 120,
+        "x_mobile": 82,
+        "hide_mobile": false,
+        "hide_desktop": false,
+        "link": "",
+        "alt": "Plum blossom sketch"
       }
     },
     "featured": {
@@ -333,52 +381,6 @@
         "full_width": false,
         "padding_top": 64,
         "padding_bottom": 40
-      }
-    },
-    "drawing_feature": {
-      "type": "andoh-drawing",
-      "settings": {
-        "drawing": "3",
-        "colour": "maroon",
-        "mode": "float",
-        "edge": "left",
-        "off": 22,
-        "x": 10,
-        "y": 336,
-        "width": 640,
-        "rotate": 0,
-        "flip": false,
-        "opacity": 100,
-        "layer": "front",
-        "pad": 40,
-        "width_mobile": 240,
-        "x_mobile": 20,
-        "hide_mobile": false,
-        "hide_desktop": false,
-        "alt": "Plum blossom branch sketch"
-      }
-    },
-    "drawing_feature_2": {
-      "type": "andoh-drawing",
-      "settings": {
-        "drawing": "1",
-        "colour": "maroon",
-        "mode": "float",
-        "edge": "none",
-        "off": 20,
-        "x": 88,
-        "y": -120,
-        "width": 240,
-        "rotate": 0,
-        "flip": false,
-        "opacity": 100,
-        "layer": "front",
-        "pad": 40,
-        "width_mobile": 120,
-        "x_mobile": 82,
-        "hide_mobile": false,
-        "hide_desktop": false,
-        "alt": "Plum blossom sketch"
       }
     }
   },
