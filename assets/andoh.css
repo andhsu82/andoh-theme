@@ -1585,3 +1585,9 @@ body { overflow-x: clip; }
 .andoh-feature__media--link:hover img {
   transform: scale(1.02);
 }
+
+/* per-product card zoom (product metafields andoh.card_zoom / andoh.card_shift) */
+.card__media .media > img {
+  scale: var(--andoh-zoom, 1);
+  translate: 0 var(--andoh-shift, 0%);
+}

@@ -33,5 +33,7 @@ Go to **Settings > Custom data > Products > Add definition** and create these, a
 | Assembly time | `andoh.assembly_time` | Single line text | 2 min |
 | Tools | `andoh.tools` | Single line text | None |
 | Arrives note | `andoh.arrives_note` | Multi-line text | Slide B into C, then drop the top on. |
+| Card zoom | `andoh.card_zoom` | Integer (min 50, max 200) | 120 = product looks 20% bigger in its grid card; 100 or empty = as photographed |
+| Card shift | `andoh.card_shift` | Integer (min -50, max 50) | Moves the photo up (negative) or down (positive) in its card, in % |
 
 Then fill them in on each product. Anything left empty is simply not shown.
