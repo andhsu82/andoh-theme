@@ -62,8 +62,8 @@
           {%- if card_product.featured_media -%}
             <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
               {%- liquid
-                assign andoh_zoom = card_product.metafields.andoh.card_zoom.value | default: 100
-                assign andoh_shift = card_product.metafields.andoh.card_shift.value | default: 0
+                assign andoh_zoom = card_product.metafields.andoh.card_zoom.value | default: card_product.metafields.custom.andoh_card_zoom.value | default: card_product.metafields.custom.card_zoom.value | default: 100
+                assign andoh_shift = card_product.metafields.andoh.card_shift.value | default: card_product.metafields.custom.andoh_card_shift.value | default: card_product.metafields.custom.card_shift.value | default: 0
               -%}
               <div class="media media--transparent media--hover-effect" style="--andoh-zoom: {{ andoh_zoom | divided_by: 100.0 }}; --andoh-shift: {{ andoh_shift }}%;">
                 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
