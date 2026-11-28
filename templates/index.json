@@ -334,11 +334,35 @@
         "padding_top": 64,
         "padding_bottom": 40
       }
+    },
+    "drawing_feature": {
+      "type": "andoh-drawing",
+      "settings": {
+        "drawing": "3",
+        "colour": "maroon",
+        "mode": "float",
+        "edge": "left",
+        "off": 22,
+        "x": 10,
+        "y": 336,
+        "width": 640,
+        "rotate": 0,
+        "flip": false,
+        "opacity": 100,
+        "layer": "front",
+        "pad": 40,
+        "width_mobile": 240,
+        "x_mobile": 20,
+        "hide_mobile": false,
+        "hide_desktop": false,
+        "alt": "Plum blossom branch sketch"
+      }
     }
   },
   "order": [
     "cover",
     "hero",
+    "drawing_feature",
     "new",
     "featured",
     "divider_1",
