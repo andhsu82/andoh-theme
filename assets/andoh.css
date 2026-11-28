@@ -1553,3 +1553,23 @@ details[open] .header__word-search {
 @media screen and (min-width: 750px) {
   .andoh-drawing--hide-desktop { display: none; }
 }
+
+.andoh-drawing--float.andoh-drawing--edge-left .andoh-drawing__art {
+  left: 0;
+  transform: translate(var(--off), -50%) rotate(var(--rot)) scaleX(var(--flip));
+}
+.andoh-drawing--float.andoh-drawing--edge-right .andoh-drawing__art {
+  left: auto;
+  right: 0;
+  transform: translate(calc(var(--off) * -1), -50%) rotate(var(--rot)) scaleX(var(--flip));
+}
+.andoh-drawing--row.andoh-drawing--edge-left .andoh-drawing__art {
+  margin-left: 0;
+  transform: translateX(var(--off)) translateY(var(--y)) rotate(var(--rot)) scaleX(var(--flip));
+}
+.andoh-drawing--row.andoh-drawing--edge-right .andoh-drawing__art {
+  margin-left: auto;
+  transform: translateX(calc(var(--off) * -1)) translateY(var(--y)) rotate(var(--rot)) scaleX(var(--flip));
+}
+/* drawings that bleed off the edge must not create sideways scrolling */
+body { overflow-x: clip; }
