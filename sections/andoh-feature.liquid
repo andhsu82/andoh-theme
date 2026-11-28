@@ -19,13 +19,23 @@
     {%- if section.settings.eyebrow != blank -%}
       <div class="andoh-label andoh-feature__label">{{ section.settings.eyebrow | escape }}</div>
     {%- endif -%}
-    <div class="andoh-feature__media andoh-feature__media--{{ section.settings.ratio }}">
+    {%- liquid
+      assign media_href = section.settings.image_link
+      if media_href == blank and p != blank
+        assign media_href = p.url
+      endif
+      if media_href == blank
+        assign media_href = section.settings.link
+      endif
+    -%}
+    {%- if media_href != blank -%}<a href="{{ media_href }}" class="andoh-feature__media andoh-feature__media--link andoh-feature__media--{{ section.settings.ratio }}" aria-label="{{ name | default: section.settings.link_label | escape }}">{%- else -%}
+    <div class="andoh-feature__media andoh-feature__media--{{ section.settings.ratio }}">{%- endif -%}
       {%- if image != blank -%}
         {{ image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400' }}
       {%- else -%}
         <div class="andoh-frame__art">{% render 'andoh-drawing', view: 'built' %}</div>
       {%- endif -%}
-    </div>
+    {%- if media_href != blank -%}</a>{%- else -%}</div>{%- endif -%}
     <div class="andoh-feature__body">
       {%- if name != blank -%}<h2 class="h2">{{ name | escape }}</h2>{%- endif -%}
       <div class="rte andoh-feature__text">
@@ -53,6 +63,7 @@
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "New" },
     { "type": "product", "id": "product", "label": "Product", "info": "Uses the product's photo, name and description unless you fill in the fields below." },
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "url", "id": "image_link", "label": "Image link", "info": "Where clicking the image goes. Left empty, it uses the product page or the Link below." },
     { "type": "select", "id": "ratio", "label": "Image shape", "default": "wide", "options": [
       { "value": "wide", "label": "Wide (16:9)" },
       { "value": "landscape", "label": "Landscape (3:2)" },

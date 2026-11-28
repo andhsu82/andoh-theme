@@ -1573,3 +1573,15 @@ details[open] .header__word-search {
 }
 /* drawings that bleed off the edge must not create sideways scrolling */
 body { overflow-x: clip; }
+
+/* clickable feature image */
+.andoh-feature__media--link {
+  display: block;
+  cursor: pointer;
+}
+.andoh-feature__media--link img {
+  transition: transform 0.8s ease;
+}
+.andoh-feature__media--link:hover img {
+  transform: scale(1.02);
+}
