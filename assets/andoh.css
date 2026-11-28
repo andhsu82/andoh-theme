@@ -1513,3 +1513,43 @@ details[open] .header__word-search {
     display: none;
   }
 }
+
+/* ---------- Drawing section: free-placed sketches ---------- */
+.andoh-drawing {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+.andoh-drawing--float {
+  height: 0;
+}
+.andoh-drawing__art {
+  display: block;
+  width: var(--w);
+  opacity: var(--op, 1);
+  pointer-events: auto;
+}
+.andoh-drawing--float .andoh-drawing__art {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%) rotate(var(--rot)) scaleX(var(--flip));
+}
+.andoh-drawing--row .andoh-drawing__art {
+  margin-left: calc(var(--x) - var(--w) / 2);
+  transform: translateY(var(--y)) rotate(var(--rot)) scaleX(var(--flip));
+}
+.andoh-drawing__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.andoh-drawing-section {
+  overflow: visible;
+}
+@media screen and (max-width: 749px) {
+  .andoh-drawing--hide-mobile { display: none; }
+}
+@media screen and (min-width: 750px) {
+  .andoh-drawing--hide-desktop { display: none; }
+}

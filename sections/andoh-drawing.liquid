@@ -1,0 +1,231 @@
+{%- comment -%}
+  andoh drawing: a hand-drawn sketch that can be dropped anywhere on any page.
+  "Float" mode takes up no space and sits over the sections around it;
+  "In its own row" mode reserves space like a normal section.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  if s.custom_image != blank
+    assign src = s.custom_image | image_url: width: 1600
+  else
+    assign file = 'andoh-blossom-' | append: s.drawing | append: '-' | append: s.colour | append: '.png'
+    assign src = file | asset_url
+  endif
+  assign flip = 1
+  if s.flip
+    assign flip = -1
+  endif
+-%}
+{%- style -%}
+  #shopify-section-{{ section.id }} {
+    position: relative;
+    z-index: {% if s.layer == 'front' %}2{% else %}0{% endif %};
+    {% if s.mode == 'float' %}height: 0;{% endif %}
+  }
+  #andoh-drawing-{{ section.id }} {
+    --x: {{ s.x }}%;
+    --y: {{ s.y }}px;
+    --w: {{ s.width }}px;
+    --rot: {{ s.rotate }}deg;
+    --flip: {{ flip }};
+    --op: {{ s.opacity | divided_by: 100.0 }};
+    {% if s.mode == 'row' %}padding: {{ s.pad }}px 0;{% endif %}
+  }
+  @media screen and (max-width: 749px) {
+    #andoh-drawing-{{ section.id }} { --w: {{ s.width_mobile }}px; --x: {{ s.x_mobile }}%; }
+  }
+{%- endstyle -%}
+<div
+  id="andoh-drawing-{{ section.id }}"
+  class="andoh-drawing andoh-drawing--{{ s.mode }}{% if s.hide_mobile %} andoh-drawing--hide-mobile{% endif %}{% if s.hide_desktop %} andoh-drawing--hide-desktop{% endif %}"
+>
+  {%- if s.link != blank -%}<a href="{{ s.link }}" class="andoh-drawing__art">{%- else -%}<span class="andoh-drawing__art">{%- endif -%}
+    <img src="{{ src }}" alt="{{ s.alt | escape }}" loading="lazy" width="1600" height="1600">
+  {%- if s.link != blank -%}</a>{%- else -%}</span>{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Drawing",
+  "tag": "div",
+  "class": "andoh-drawing-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "drawing",
+      "label": "Drawing",
+      "options": [
+        { "value": "1", "label": "1 · Single blossom" },
+        { "value": "2", "label": "2 · Single blossom, open" },
+        { "value": "3", "label": "3 · Long branch, one flower" },
+        { "value": "4", "label": "4 · Blossom with buds" },
+        { "value": "5", "label": "5 · Upright sprig" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "colour",
+      "label": "Colour",
+      "options": [
+        { "value": "charcoal", "label": "Charcoal" },
+        { "value": "maroon", "label": "Maroon" },
+        { "value": "white", "label": "White" }
+      ],
+      "default": "maroon"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_image",
+      "label": "Or use your own drawing",
+      "info": "Upload a transparent PNG. It replaces the drawing above."
+    },
+    {
+      "type": "header",
+      "content": "Placement"
+    },
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Mode",
+      "options": [
+        { "value": "float", "label": "Float over the page" },
+        { "value": "row", "label": "In its own row" }
+      ],
+      "default": "float",
+      "info": "Float takes up no space, so the drawing can overlap the sections above and below it."
+    },
+    {
+      "type": "range",
+      "id": "x",
+      "label": "Left to right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 85
+    },
+    {
+      "type": "range",
+      "id": "y",
+      "label": "Up / down",
+      "min": -600,
+      "max": 600,
+      "step": 12,
+      "unit": "px",
+      "default": 0,
+      "info": "Negative moves it up into the section above."
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "Size",
+      "min": 40,
+      "max": 840,
+      "step": 8,
+      "unit": "px",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "rotate",
+      "label": "Rotate",
+      "min": -180,
+      "max": 180,
+      "step": 5,
+      "unit": "°",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "flip",
+      "label": "Mirror",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "opacity",
+      "label": "Opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "layer",
+      "label": "Layer",
+      "options": [
+        { "value": "front", "label": "In front of other sections" },
+        { "value": "back", "label": "Behind other sections" }
+      ],
+      "default": "front"
+    },
+    {
+      "type": "range",
+      "id": "pad",
+      "label": "Row spacing (In its own row only)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Mobile"
+    },
+    {
+      "type": "range",
+      "id": "width_mobile",
+      "label": "Size on mobile",
+      "min": 40,
+      "max": 440,
+      "step": 8,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "x_mobile",
+      "label": "Left to right on mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 80
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Extras"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link (optional)"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Description for screen readers",
+      "default": "Plum blossom sketch"
+    }
+  ],
+  "presets": [
+    { "name": "Drawing" }
+  ]
+}
+{% endschema %}
