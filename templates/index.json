@@ -121,10 +121,11 @@
       "settings": {
         "eyebrow": "Featured",
         "product": "",
+        "image": "shopify://shop_images/JPG_4K_5.jpg",
         "ratio": "wide",
-        "heading": "",
+        "heading": "Hand crafted & flat packed",
         "text": "",
-        "link_label": "Shop all objects",
+        "link_label": "TRUNK Side table",
         "link": "shopify://collections/all",
         "color_scheme": "scheme-1",
         "padding_top": 36,
