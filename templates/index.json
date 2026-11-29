@@ -134,17 +134,11 @@
         "padding_bottom": 36
       }
     },
-    "divider_1": {
-      "type": "andoh-divider",
-      "settings": {
-        "height": 44,
-        "color_scheme": ""
-      }
-    },
     "arrives": {
       "type": "andoh-arrives",
       "settings": {
         "product": "",
+        "image": "shopify://shop_images/S-image-08.jpg",
         "eyebrow": "How it arrives",
         "heading": "Two panels, one slot, no screws.",
         "text": "<p>Every piece is drawn to pack flat. That means a smaller box, less air shipped across oceans, and a piece you can take with you when you move.</p>",
@@ -394,7 +388,6 @@
     "new",
     "drawing_feature_2",
     "featured",
-    "divider_1",
     "arrives",
     "trade",
     "collections",
